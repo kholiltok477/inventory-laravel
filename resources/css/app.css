@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Global theme variables — light brown -> beige -> white */
+:root{
+    --bg-dark: #d7ccc8; /* coklat muda terang */
+    --bg-mid:  #a1887f; /* coklat muda */
+    --bg-light: #efebe9; /* beige terang */
+    --brand-white: #ffffff;
+
+    /* muted text should be dark for legibility on panels */
+    --muted: rgba(0,0,0,0.72);
+}
+
+@layer base {
+    html,body{height:100%;}
+    body{
+        font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+        -webkit-font-smoothing:antialiased;
+        background: linear-gradient(180deg,var(--bg-dark) 0%, var(--bg-mid) 55%, var(--bg-light) 92%, var(--brand-white) 100%);
+        color: #111827; /* biarkan tetap gelap untuk teks umum */
+    }
+
+    a{ color:#000; }
+}
+
+@layer components {
+    .btn-brand{ 
+        @apply text-white font-semibold py-2 px-4 rounded; 
+        background: linear-gradient(90deg,#5d4037,#8d6e63); 
+        box-shadow:0 8px 26px rgba(0,0,0,0.45); 
+        border:0; 
+    }
+
+    .card-ghost{ 
+        background: var(--card-bg); 
+        border:1px solid #a1887f; 
+        backdrop-filter: blur(6px); 
+        color:#111827; 
+        border-radius:10px; 
+    }
+}
+
+/* small utility to help porting older pages that expect darker panels */
+.panel-dark { 
+    background: rgba(255,255,255,0.96); 
+    border: 1px solid #a1887f; 
+    color:#111827; 
+}
+
+/* Make muted utilities dark so text is readable on light panels */
+.muted,
+.muted-strong {
+    color: #111827 !important;
+}
+
+/* Avoid forcing white text site-wide: table-dark default behavior from Bootstrap
+   (dark tables) will keep contrast on dark surfaces. We avoid overriding
+   Bootstrap here so tables can use appropriate contrast when needed. */
